@@ -75,6 +75,7 @@ class AlienInvasion():
             self.settings.initialize_dynamic_settings()
             self.stats.reset_stats()
             self.sb.prep_score()
+            self.sb.prep_level()
             self.game_active = True
             # Oculta o cursos do mouse
             pygame.mouse.set_visible(False)
@@ -139,6 +140,10 @@ class AlienInvasion():
             self.bullets.empty()
             self._create_fleet()
             self.settings.increase_speed()
+
+            # Aumenta o nível
+            self.stats.level +=1
+            self.sb.prep_level()
 
     def _update_aliens(self):
         """ Verifica se a frota está na borda e, em seguida, atualiza as posições """
