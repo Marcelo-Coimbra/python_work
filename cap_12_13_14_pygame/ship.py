@@ -1,10 +1,12 @@
 import pygame
+from pygame import Sprite
 
-class Ship:
-    """ Classe para cuidar  da espaçonave """
+class Ship(Sprite):
+    """ Classe para gerenciar a espaçonave """
     
     def __init__(self, ai_game):
         """ Inicializa a espaçonave e defina sua posição inicial """
+        super().__init__()
         self.screen = ai_game.screen
         self.screen_rect = ai_game.screen.get_rect()
 

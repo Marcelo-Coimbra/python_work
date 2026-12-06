@@ -76,6 +76,7 @@ class AlienInvasion():
             self.stats.reset_stats()
             self.sb.prep_score()
             self.sb.prep_level()
+            self.sb.prp_ships()
             self.game_active = True
             # Oculta o cursos do mouse
             pygame.mouse.set_visible(False)
@@ -168,8 +169,9 @@ class AlienInvasion():
     def _ship_hit(self):
         """ Responde à espaçonave sendo abatida por um alienígena """
         if self.stats.ships_left > 0:
-            # Drecrementa ships_left
+            # Drecrementa ships_left e atualiza scoreboard
             self.stats.ships_left -=1
+            self.sb.prep_ships()
 
             # Descarta quaisquer projéteis e alienígenas restantes
             self.bullets.empty()
